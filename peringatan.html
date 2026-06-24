@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peringatan Dini Tsunami</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f8ff;
+}
+
+.sidebar{
+    position:fixed;
+    width:250px;
+    height:100vh;
+    background:linear-gradient(180deg,#0f5eff,#003cb3);
+    padding:25px;
+}
+
+.logo{
+    color:white;
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:40px;
+}
+
+.menu a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:10px;
+}
+
+.menu a:hover,
+.active{
+    background:rgba(255,255,255,.15);
+}
+
+.main{
+    margin-left:250px;
+    padding:30px;
+}
+
+.title{
+    color:#0f5eff;
+    margin-bottom:25px;
+}
+
+.status-card{
+    color:white;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.aman{
+    background:linear-gradient(135deg,#10b981,#059669);
+}
+
+.waspada{
+    background:linear-gradient(135deg,#f59e0b,#d97706);
+}
+
+.bahaya{
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+}
+
+.status-card h2{
+    margin-bottom:10px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card h3{
+    color:#0f5eff;
+    margin-bottom:10px;
+}
+
+.time{
+    margin-top:15px;
+    color:#64748b;
+    font-size:14px;
+}
+
+.blink{
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:.5;
+    }
+}
+
+@media(max-width:900px){
+
+.sidebar{
+    position:relative;
+    width:100%;
+    height:auto;
+}
+
+.main{
+    margin-left:0;
+}
+
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">🌊 Tsunami Alert</div>
+
+    <div class="menu">
+        <a href="index.html">Dashboard</a>
+        <a href="informasi.html">Informasi Tsunami</a>
+        <a href="peta.html">Peta Evakuasi</a>
+        <a href="peringatan.html" class="active">Peringatan Dini</a>
+    </div>
+
+</div>
+
+<div class="main">
+
+    <h1 class="title">Peringatan Dini Tsunami</h1>
+
+    <!-- STATUS SAAT INI -->
+    <div class="status-card aman" id="statusBox">
+        <h2 id="statusText">🟢 STATUS: AMAN</h2>
+        <p id="statusDesc">
+            Tidak ada peringatan tsunami saat ini.
+        </p>
+
+        <div class="time">
+            Update: <span id="updateTime"></span>
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>📍 Lokasi Pemantauan</h3>
+            <p>Banda Aceh, Aceh</p>
+        </div>
+
+        <div class="card">
+            <h3>🌊 Tingkat Risiko</h3>
+            <p id="riskLevel">Rendah</p>
+        </div>
+
+        <div class="card">
+            <h3>📢 Instruksi</h3>
+            <p id="instruction">
+                Tetap waspada dan pantau informasi resmi.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Waktu update otomatis
+document.getElementById("updateTime").innerHTML =
+new Date().toLocaleString("id-ID");
+
+/*
+Mode status:
+
+AMAN
+WASPADA
+BAHAYA
+
+Ganti nilai status di bawah sesuai kebutuhan
+*/
+
+let status = "AMAN";
+
+const box = document.getElementById("statusBox");
+const text = document.getElementById("statusText");
+const risk = document.getElementById("riskLevel");
+const instruction = document.getElementById("instruction");
+
+if(status === "WASPADA"){
+
+    box.className = "status-card waspada";
+    text.innerHTML = "🟠 STATUS: WASPADA";
+    risk.innerHTML = "Sedang";
+    instruction.innerHTML =
+    "Persiapkan evakuasi dan ikuti informasi resmi.";
+
+}
+
+if(status === "BAHAYA"){
+
+    box.className = "status-card bahaya blink";
+    text.innerHTML = "🔴 STATUS: BAHAYA";
+    risk.innerHTML = "Tinggi";
+    instruction.innerHTML =
+    "Segera lakukan evakuasi ke tempat yang lebih tinggi.";
+
+}
+
+</script>
+
+</body>
+</html>

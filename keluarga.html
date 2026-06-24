@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Status Keluarga Aman</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#f4f8ff;
+    padding:30px;
+}
+
+h1{
+    color:#0f5eff;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.member{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    margin:10px 0;
+    border-radius:12px;
+    background:#f8fafc;
+}
+
+.status{
+    padding:8px 15px;
+    border-radius:20px;
+    color:white;
+    font-weight:600;
+}
+
+.aman{
+    background:#16a34a;
+}
+
+.belum{
+    background:#f59e0b;
+}
+
+.darurat{
+    background:#dc2626;
+}
+
+select{
+    padding:8px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.summary{
+    margin-top:20px;
+    padding:20px;
+    background:#e0f2fe;
+    border-radius:15px;
+}
+
+.btn{
+    margin-top:20px;
+    background:#0f5eff;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#0048d8;
+}
+
+</style>
+</head>
+<body>
+
+<h1>👨‍👩‍👧 Status Keluarga Aman</h1>
+
+<div class="card">
+
+<div class="member">
+    <span>👨 Ayah</span>
+
+    <select onchange="ubahStatus(this)">
+        <option>Aman</option>
+        <option>Belum Diketahui</option>
+        <option>Darurat</option>
+    </select>
+</div>
+
+<div class="member">
+    <span>👩 Ibu</span>
+
+    <select onchange="ubahStatus(this)">
+        <option>Aman</option>
+        <option>Belum Diketahui</option>
+        <option>Darurat</option>
+    </select>
+</div>
+
+<div class="member">
+    <span>👦 Kakak</span>
+
+    <select onchange="ubahStatus(this)">
+        <option>Aman</option>
+        <option>Belum Diketahui</option>
+        <option>Darurat</option>
+    </select>
+</div>
+
+<div class="member">
+    <span>👧 Adik</span>
+
+    <select onchange="ubahStatus(this)">
+        <option>Aman</option>
+        <option>Belum Diketahui</option>
+        <option>Darurat</option>
+    </select>
+</div>
+
+<div class="summary" id="hasil">
+✅ Semua anggota keluarga dalam kondisi aman.
+</div>
+
+<button class="btn" onclick="cekStatus()">
+🔄 Perbarui Status
+</button>
+
+</div>
+
+<script>
+
+function ubahStatus(){
+    cekStatus();
+}
+
+function cekStatus(){
+
+    const data = document.querySelectorAll("select");
+
+    let aman = 0;
+    let belum = 0;
+    let darurat = 0;
+
+    data.forEach(item=>{
+
+        if(item.value==="Aman"){
+            aman++;
+        }
+
+        if(item.value==="Belum Diketahui"){
+            belum++;
+        }
+
+        if(item.value==="Darurat"){
+            darurat++;
+        }
+
+    });
+
+    document.getElementById("hasil").innerHTML =
+    `
+    ✅ Aman : ${aman}<br>
+    ⚠️ Belum Diketahui : ${belum}<br>
+    🚨 Darurat : ${darurat}
+    `;
+}
+
+</script>
+
+</body>
+</html>

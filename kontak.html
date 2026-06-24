@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontak Darurat</title>
+
+<style>
+
+body{
+    font-family:Poppins,sans-serif;
+    background:#f4f8ff;
+    padding:30px;
+}
+
+h1{
+    color:#0f5eff;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card h2{
+    color:#0f5eff;
+}
+
+.number{
+    font-size:28px;
+    font-weight:bold;
+    margin-top:10px;
+}
+.sos-container{
+    text-align:center;
+    margin:25px 0;
+}
+
+.sos-btn{
+    background:#dc2626;
+    color:white;
+    border:none;
+    padding:20px 40px;
+    font-size:24px;
+    font-weight:700;
+    border-radius:15px;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(220,38,38,.3);
+    animation:pulse 1.5s infinite;
+}
+
+.sos-btn:hover{
+    transform:scale(1.05);
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.05);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+.emergency-status{
+    margin-top:15px;
+    text-align:center;
+    font-size:18px;
+    color:#0f5eff;
+    font-weight:600;
+}
+</style>
+</head>
+<body>
+
+<h1>☎️ Kontak Darurat</h1>
+
+<div class="grid">
+    <div class="sos-container">
+    <button class="sos-btn" onclick="showSOS()">
+        🆘 SOS DARURAT
+    </button>
+</div>
+<div class="emergency-status">
+    🚨 Status Saat Ini:
+    <strong>Aman</strong>
+</div>
+
+<div class="card">
+<h2>🚑 Ambulans</h2>
+<div class="number">118</div>
+</div>
+
+<div class="card">
+<h2>🚒 Pemadam</h2>
+<div class="number">113</div>
+</div>
+
+<div class="card">
+<h2>🚓 Polisi</h2>
+<div class="number">110</div>
+</div>
+
+<div class="card">
+<h2>🆘 Darurat Nasional</h2>
+<div class="number">112</div>
+</div>
+
+</div>
+<script>
+
+function showSOS(){
+
+    alert(
+`🆘 DARURAT TSUNAMI
+
+1. Segera menuju tempat tinggi.
+2. Jauhi pantai dan muara sungai.
+3. Ikuti jalur evakuasi resmi.
+
+Nomor Darurat:
+112 - Darurat Nasional
+110 - Polisi
+118 - Ambulans
+113 - Pemadam Kebakaran`
+    );
+
+}
+
+</script>
+
+</body>
+</html>

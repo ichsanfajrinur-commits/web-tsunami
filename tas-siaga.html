@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tas Siaga Bencana</title>
+
+<style>
+
+body{
+    font-family:Poppins,sans-serif;
+    background:#f4f8ff;
+    padding:30px;
+}
+
+h1{
+    color:#0f5eff;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.item{
+    margin:15px 0;
+    font-size:18px;
+}
+
+.progress-box{
+    margin-top:25px;
+}
+
+progress{
+    width:100%;
+    height:25px;
+}
+
+#persen{
+    margin-top:10px;
+    font-weight:bold;
+    color:#0f5eff;
+}
+
+</style>
+</head>
+<body>
+
+<h1>🎒 Tas Siaga Bencana</h1>
+
+<div class="card">
+
+<h3>Checklist Perlengkapan Darurat</h3>
+
+<div class="item">
+<input type="checkbox" class="cek"> 💧 Air Minum
+</div>
+
+<div class="item">
+<input type="checkbox" class="cek"> 🍞 Makanan Siap Saji
+</div>
+
+<div class="item">
+<input type="checkbox" class="cek"> 🔦 Senter
+</div>
+
+<div class="item">
+<input type="checkbox" class="cek"> 🔋 Power Bank
+</div>
+
+<div class="item">
+<input type="checkbox" class="cek"> 💊 Obat-obatan
+</div>
+
+<div class="item">
+<input type="checkbox" class="cek"> 📄 Dokumen Penting
+</div>
+
+<div class="item">
+<input type="checkbox" class="cek"> 👕 Pakaian Ganti
+</div>
+
+<div class="item">
+<input type="checkbox" class="cek"> 📻 Radio Portable
+</div>
+
+<div class="progress-box">
+
+<progress id="progress" value="0" max="100"></progress>
+
+<div id="persen">
+Kesiapan: 0%
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const ceklist = document.querySelectorAll('.cek');
+const progress = document.getElementById('progress');
+const persen = document.getElementById('persen');
+
+ceklist.forEach(item=>{
+
+item.addEventListener('change',()=>{
+
+let checked = document.querySelectorAll('.cek:checked').length;
+let total = ceklist.length;
+
+let nilai = (checked/total)*100;
+
+progress.value = nilai;
+
+persen.innerHTML =
+"Kesiapan: " + Math.round(nilai) + "%";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

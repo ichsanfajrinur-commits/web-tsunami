@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Peta Evakuasi Tsunami</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#f4f8ff;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:250px;
+    height:100vh;
+    background:linear-gradient(180deg,#0f5eff,#003cb3);
+    padding:25px;
+}
+
+.logo{
+    color:white;
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:40px;
+}
+
+.menu a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.menu a:hover,
+.active{
+    background:rgba(255,255,255,.15);
+}
+
+.main{
+    margin-left:250px;
+    padding:30px;
+}
+
+.title{
+    color:#0f5eff;
+    margin-bottom:20px;
+}
+
+.topbar{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.btn{
+    border:none;
+    background:#0f5eff;
+    color:white;
+    padding:12px 18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#0048d8;
+}
+
+.info{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+#map{
+    height:650px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+@media(max-width:900px){
+
+.sidebar{
+    position:relative;
+    width:100%;
+    height:auto;
+}
+
+.main{
+    margin-left:0;
+}
+
+#map{
+    height:500px;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        🌊 Tsunami Alert
+    </div>
+
+    <div class="menu">
+        <a href="index.html">Dashboard</a>
+        <a href="informasi.html">Informasi Tsunami</a>
+        <a href="peta.html" class="active">Peta Evakuasi</a>
+        <a href="zona-tsunami.html">Zona Tsunami</a>
+        <a href="gempa.html">Data Gempa</a>
+        <a href="kontak.html">Kontak Darurat</a>
+        <a href="shelter.html">Shelter</a>
+    </div>
+
+</div>
+
+<div class="main">
+
+    <h1 class="title">
+        🗺️ Rute Evakuasi Tsunami
+    </h1>
+
+    <div class="topbar">
+
+        <button class="btn" onclick="cariLokasi()">
+            📍 Lokasi Saya
+        </button>
+
+        <button class="btn" onclick="buatRute()">
+            🏃 Mulai Evakuasi
+        </button>
+
+    </div>
+
+    <div class="info" id="status">
+        Tekan "Lokasi Saya" untuk mendeteksi posisi Anda.
+    </div>
+
+    <div id="map"></div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+
+<script>
+
+const map = L.map('map').setView([5.5483,95.3238],13);
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+attribution:'© OpenStreetMap'
+}
+).addTo(map);
+
+/*
+GANTI KOORDINAT INI DENGAN
+SHELTER RESMI DI DAERAH ANDA
+*/
+
+const shelter = {
+    nama:"Shelter Tsunami",
+    lat:5.5600,
+    lng:95.3400
+};
+
+L.marker([shelter.lat,shelter.lng])
+.addTo(map)
+.bindPopup("🏢 " + shelter.nama);
+
+let userLat = null;
+let userLng = null;
+let userMarker = null;
+let routingControl = null;
+
+function cariLokasi(){
+
+    if(!navigator.geolocation){
+
+        alert("GPS tidak didukung browser.");
+
+        return;
+    }
+
+    document.getElementById("status").innerHTML =
+    "Mencari lokasi pengguna...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(pos){
+
+            userLat = pos.coords.latitude;
+            userLng = pos.coords.longitude;
+
+            if(userMarker){
+                map.removeLayer(userMarker);
+            }
+
+            userMarker = L.marker([userLat,userLng])
+            .addTo(map)
+            .bindPopup("📍 Lokasi Anda")
+            .openPopup();
+
+            map.setView([userLat,userLng],15);
+
+            document.getElementById("status").innerHTML =
+            "📍 Lokasi ditemukan. Tekan 'Mulai Evakuasi'.";
+
+        },
+
+        function(){
+
+            alert("Gagal mendapatkan lokasi.");
+
+        }
+
+    );
+
+}
+
+function buatRute(){
+
+    if(userLat === null){
+
+        alert("Deteksi lokasi terlebih dahulu.");
+
+        return;
+    }
+
+    if(routingControl){
+        map.removeControl(routingControl);
+    }
+
+    routingControl = L.Routing.control({
+
+        waypoints:[
+            L.latLng(userLat,userLng),
+            L.latLng(shelter.lat,shelter.lng)
+        ],
+
+        routeWhileDragging:false,
+
+        showAlternatives:false,
+
+        lineOptions:{
+            styles:[
+                {
+                    color:'#0f5eff',
+                    weight:6
+                }
+            ]
+        }
+
+    }).addTo(map);
+
+    document.getElementById("status").innerHTML =
+    "🏃 Rute evakuasi menuju shelter berhasil dibuat.";
+
+}
+
+</script>
+
+</body>
+</html>

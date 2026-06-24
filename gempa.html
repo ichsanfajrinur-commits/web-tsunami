@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Gempa</title>
+<div class="card">
+    <h2>Grafik Gempa Mingguan</h2>
+    <canvas id="gempaChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+const ctx = document.getElementById('gempaChart');
+
+new Chart(ctx,{
+    type:'bar',
+    data:{
+        labels:[
+            'Sen',
+            'Sel',
+            'Rab',
+            'Kam',
+            'Jum',
+            'Sab',
+            'Min'
+        ],
+        datasets:[{
+            label:'Jumlah Gempa',
+            data:[4,6,3,7,5,4,2],
+            backgroundColor:'#0f5eff'
+        }]
+    },
+    options:{
+        responsive:true
+    }
+});
+
+</script>
+
+<style>
+body{
+    font-family:Poppins,sans-serif;
+    background:#f4f8ff;
+    padding:30px;
+}
+
+h1{
+    color:#0f5eff;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-top:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#0f5eff;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<h1>📡 Data Gempa Terbaru</h1>
+
+<div class="card">
+
+<table>
+<thead>
+<tr>
+<th>Waktu</th>
+<th>Magnitudo</th>
+<th>Lokasi</th>
+<th>Kedalaman</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="gempaData">
+<tr>
+<td colspan="5">Memuat data...</td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+// Contoh data dummy
+const data = [
+{
+waktu:"19 Juni 2026 10:25",
+mag:"5.2",
+lokasi:"Aceh Besar",
+kedalaman:"10 km",
+status:"Tidak Berpotensi Tsunami"
+},
+{
+waktu:"19 Juni 2026 08:11",
+mag:"4.8",
+lokasi:"Sabang",
+kedalaman:"15 km",
+status:"Tidak Berpotensi Tsunami"
+}
+];
+
+let html = "";
+
+data.forEach(gempa=>{
+html += `
+<tr>
+<td>${gempa.waktu}</td>
+<td>${gempa.mag}</td>
+<td>${gempa.lokasi}</td>
+<td>${gempa.kedalaman}</td>
+<td>${gempa.status}</td>
+</tr>
+`;
+});
+
+document.getElementById("gempaData").innerHTML = html;
+
+</script>
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>Gempa Hari Ini</h3>
+        <div class="number">12</div>
+    </div>
+
+    <div class="stat-card">
+        <h3>Gempa Minggu Ini</h3>
+        <div class="number">58</div>
+    </div>
+
+    <div class="stat-card">
+        <h3>Magnitudo Terbesar</h3>
+        <div class="number">6.2</div>
+    </div>
+
+    <div class="stat-card">
+        <h3>Potensi Tsunami</h3>
+        <div class="number">0</div>
+    </div>
+
+</div>
+
+
+
+
+</body>
+</html>

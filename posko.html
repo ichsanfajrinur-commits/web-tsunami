@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Posko Bantuan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#f4f8ff;
+    padding:30px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    color:#0f5eff;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card h2{
+    color:#0f5eff;
+}
+
+.posko-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.posko{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.posko h3{
+    color:#0f5eff;
+    margin-bottom:10px;
+}
+
+.info{
+    margin:8px 0;
+    color:#475569;
+}
+
+.status{
+    display:inline-block;
+    margin-top:10px;
+    padding:6px 12px;
+    border-radius:20px;
+    background:#dcfce7;
+    color:#166534;
+    font-weight:600;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    background:#0f5eff;
+    color:white;
+    text-decoration:none;
+    padding:10px 15px;
+    border-radius:10px;
+}
+
+.btn:hover{
+    background:#0048d8;
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📦 Posko Bantuan Tsunami</h1>
+    <p>Informasi posko, logistik, dan dapur umum</p>
+</div>
+
+<div class="stats">
+
+    <div class="card">
+        <h2>5</h2>
+        <p>Posko Aktif</p>
+    </div>
+
+    <div class="card">
+        <h2>3</h2>
+        <p>Dapur Umum</p>
+    </div>
+
+    <div class="card">
+        <h2>12</h2>
+        <p>Relawan</p>
+    </div>
+
+    <div class="card">
+        <h2>250</h2>
+        <p>Penerima Bantuan</p>
+    </div>
+
+</div>
+
+<div class="posko-grid">
+
+<div class="posko">
+    <h3>🏫 Posko Banda Raya</h3>
+    <p class="info">📍 Banda Raya, Banda Aceh</p>
+    <p class="info">📦 Logistik tersedia</p>
+    <p class="info">👨‍⚕️ Tim kesehatan tersedia</p>
+    <span class="status">Aktif</span>
+</div>
+
+<div class="posko">
+    <h3>🏢 Posko Ulee Kareng</h3>
+    <p class="info">📍 Ulee Kareng</p>
+    <p class="info">🍚 Dapur umum</p>
+    <p class="info">💧 Air bersih tersedia</p>
+    <span class="status">Aktif</span>
+</div>
+
+<div class="posko">
+    <h3>🏫 Posko Baiturrahman</h3>
+    <p class="info">📍 Baiturrahman</p>
+    <p class="info">🛏 Tempat pengungsian</p>
+    <p class="info">📦 Bantuan logistik</p>
+    <span class="status">Aktif</span>
+</div>
+
+<div class="posko">
+    <h3>🏢 Posko Syiah Kuala</h3>
+    <p class="info">📍 Syiah Kuala</p>
+    <p class="info">🚑 Pos kesehatan</p>
+    <p class="info">👨‍👩‍👧 Pengungsian keluarga</p>
+    <span class="status">Aktif</span>
+</div>
+
+</div>
+
+<br>
+
+<a href="laporan.html" class="btn">
+📝 Buat Laporan Darurat
+</a>
+
+</body>
+</html>
